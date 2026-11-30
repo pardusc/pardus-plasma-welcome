@@ -13,7 +13,7 @@ Vcs-Browser: https://github.com/pardusc/pardus-plasma-welcome
 Package: pardus-plasma-welcome
 Architecture: all
 Depends: plasma-welcome (>= 6.3),
-         qml6-module-org-kde-kirigami,
+         qml6-module-org-kde-kirigami (>= 6.11),
          qml6-module-qtquick,
          qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts,

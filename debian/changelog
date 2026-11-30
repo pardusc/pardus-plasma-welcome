@@ -1,3 +1,11 @@
+pardus-plasma-welcome (0.1.1) yirmibes; urgency=medium
+
+  * Harden the live-session hook for user groups and missing installer files.
+  * Add distribution integration documentation and contribution guidelines.
+  * Require Kirigami 6.11 for the external-link property.
+
+ -- Kerem Durgut <keremdurgut265@gmail.com>  Mon, 30 Nov 2026 21:25:00 +0300
+
 pardus-plasma-welcome (0.1.0) yirmibes; urgency=medium
 
   * Initial release.
