@@ -1,0 +1,40 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Pardus KDE Community
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+set -eu
+
+LIVE_USER="${LIVE_USERNAME:-}"
+if [ -z "$LIVE_USER" ]; then
+    LIVE_USER="$(getent passwd 1000 | cut -d: -f1 || true)"
+fi
+if [ -z "$LIVE_USER" ]; then
+    exit 0
+fi
+
+LIVE_HOME="$(getent passwd "$LIVE_USER" | cut -d: -f6 || true)"
+if [ -z "$LIVE_HOME" ]; then
+    exit 0
+fi
+
+CONFIG_DIR="$LIVE_HOME/.config"
+CONFIG_FILE="$CONFIG_DIR/plasma-welcomerc"
+
+if [ ! -d "$CONFIG_DIR" ]; then
+    install -d -m 0700 -o "$LIVE_USER" -g "$LIVE_USER" "$CONFIG_DIR"
+fi
+
+# Do not override a configuration the live user already has.
+if [ -e "$CONFIG_FILE" ]; then
+    exit 0
+fi
+
+umask 077
+cat > "$CONFIG_FILE" <<'EOF'
+[General]
+LiveEnvironment=true
+LiveInstaller=install-pardus
+EOF
+chown "$LIVE_USER:$LIVE_USER" "$CONFIG_FILE"
+
+exit 0

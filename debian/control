@@ -24,3 +24,13 @@ Description: Pardus community customizations for Plasma Welcome
  .
  It uses the upstream Plasma Welcome extension points and does not
  modify or replace the upstream application.
+
+Package: pardus-plasma-welcome-live
+Architecture: all
+Depends: pardus-plasma-welcome,
+         live-config,
+         ${misc:Depends}
+Description: Live-session integration for Pardus Plasma Welcome
+ This package configures the Plasma Welcome Center for the Pardus
+ live environment. It is intended to be installed only on the live
+ image and removed from the installed system by Calamares.
