@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Link
+Name=Welcome to Pardus KDE!
+Name[tr]=Pardus KDE'ye hoş geldiniz!
+Comment=A community-maintained Pardus KDE edition.
+Comment[tr]=Topluluk tarafından geliştirilen Pardus KDE sürümü.
+Icon=emblem-pardus
+URL=https://github.com/pardusc/pardus-plasma-welcome
