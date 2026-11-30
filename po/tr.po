@@ -1,0 +1,61 @@
+# Turkish translation for pardus-plasma-welcome.
+# Copyright (C) 2026 Pardus KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pardus-plasma-welcome 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/pardusc/pardus-plasma-welcome/issues\n"
+"POT-Creation-Date: 2026-11-29 17:25+0300\n"
+"PO-Revision-Date: 2026-11-29 17:25+0300\n"
+"Last-Translator: Kerem Durgut <keremdurgut265@gmail.com>\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title"
+msgid "Pardus KDE Community"
+msgstr "Pardus KDE Topluluğu"
+
+msgctxt "@info"
+msgid ""
+"Pardus KDE is a community-maintained edition of Pardus, built by volunteers "
+"and supported by people like you."
+msgstr ""
+"Pardus KDE, gönüllüler tarafından geliştirilen ve sizin gibi kişiler "
+"tarafından desteklenen, topluluk tarafından sürdürülen bir Pardus "
+"sürümüdür."
+
+msgctxt "@title"
+msgid "Maintainers"
+msgstr "Geliştiriciler"
+
+msgctxt "@title"
+msgid "Support the project"
+msgstr "Projeyi destekleyin"
+
+msgctxt "@info"
+msgid ""
+"You can help by testing new builds, reporting bugs, improving translations, "
+"writing documentation, designing, and contributing code. If you would like "
+"to become a maintainer, open an issue or join the discussion on GitHub."
+msgstr ""
+"Yeni derlemeleri test ederek, hata bildirerek, çevirileri iyileştirerek, "
+"belge yazarak, tasarım yaparak ve kod katkısında bulunarak yardımcı "
+"olabilirsiniz. Geliştirici ekibine katılmak isterseniz GitHub üzerinde bir "
+"konu açabilir veya tartışmaya katılabilirsiniz."
+
+msgctxt "@action:button"
+msgid "GitHub repository"
+msgstr "GitHub deposu"
+
+msgctxt "@action:button"
+msgid "Report an issue"
+msgstr "Hata bildir"
+
+msgctxt "@action:button"
+msgid "Contributing guide"
+msgstr "Katkı rehberi"
