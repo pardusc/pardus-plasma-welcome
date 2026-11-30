@@ -1,0 +1,15 @@
+# Debian build artifacts
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.debhelper
+debian/*.substvars
+debian/pardus-plasma-welcome/
+debian/pardus-plasma-welcome-live/
+debian/tmp/
+*.deb
+*.build
+*.buildinfo
+*.changes
+*.dsc
+*.tar.*

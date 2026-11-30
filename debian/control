@@ -1,0 +1,26 @@
+Source: pardus-plasma-welcome
+Section: kde
+Priority: optional
+Maintainer: Kerem Durgut <keremdurgut265@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               gettext
+Standards-Version: 4.6.1
+Rules-Requires-Root: no
+Homepage: https://github.com/pardusc/pardus-plasma-welcome
+Vcs-Git: https://github.com/pardusc/pardus-plasma-welcome.git
+Vcs-Browser: https://github.com/pardusc/pardus-plasma-welcome
+
+Package: pardus-plasma-welcome
+Architecture: all
+Depends: plasma-welcome (>= 6.3),
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         ${misc:Depends}
+Description: Pardus community customizations for Plasma Welcome
+ This package provides the Pardus community page and the intro
+ customization for the KDE Plasma Welcome Center.
+ .
+ It uses the upstream Plasma Welcome extension points and does not
+ modify or replace the upstream application.
