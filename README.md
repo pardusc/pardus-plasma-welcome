@@ -40,9 +40,13 @@ used. The live configuration is created at live boot by the `live-config` hook.
 
 ```sh
 sudo apt install devscripts equivs
-mk-build-deps --install
+sudo mk-build-deps --install
 dpkg-buildpackage -us -uc -b
 ```
+
+## Integration
+
+See [docs/INTEGRATION.md](docs/INTEGRATION.md) for live-image and Calamares integration notes.
 
 ## License
 
