@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Pardus KDE Community
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-set -eu
+set -u
 
 LIVE_USER="${LIVE_USERNAME:-}"
 if [ -z "$LIVE_USER" ]; then
@@ -17,11 +17,16 @@ if [ -z "$LIVE_HOME" ]; then
     exit 0
 fi
 
+LIVE_GROUP="$(id -gn "$LIVE_USER" 2>/dev/null || true)"
+if [ -z "$LIVE_GROUP" ]; then
+    LIVE_GROUP="$LIVE_USER"
+fi
+
 CONFIG_DIR="$LIVE_HOME/.config"
 CONFIG_FILE="$CONFIG_DIR/plasma-welcomerc"
 
 if [ ! -d "$CONFIG_DIR" ]; then
-    install -d -m 0700 -o "$LIVE_USER" -g "$LIVE_USER" "$CONFIG_DIR"
+    install -d -m 0700 -o "$LIVE_USER" -g "$LIVE_GROUP" "$CONFIG_DIR" || exit 0
 fi
 
 # Do not override a configuration the live user already has.
@@ -30,11 +35,26 @@ if [ -e "$CONFIG_FILE" ]; then
 fi
 
 umask 077
-cat > "$CONFIG_FILE" <<'EOF'
-[General]
-LiveEnvironment=true
-LiveInstaller=install-pardus
-EOF
-chown "$LIVE_USER:$LIVE_USER" "$CONFIG_FILE"
+TMP_FILE="$(mktemp "$CONFIG_DIR/.plasma-welcomerc.XXXXXX")" || exit 0
+trap 'rm -f "$TMP_FILE"' EXIT HUP INT TERM
 
+{
+    printf '[General]\n'
+    printf 'LiveEnvironment=true\n'
+
+    if [ -e /usr/share/applications/install-pardus.desktop ]; then
+        printf 'LiveInstaller=install-pardus\n'
+    else
+        if command -v logger >/dev/null 2>&1; then
+            logger -t pardus-plasma-welcome \
+                "install-pardus.desktop not found; live installer shortcut disabled"
+        fi
+    fi
+} > "$TMP_FILE" || exit 0
+
+chown "$LIVE_USER:" "$TMP_FILE" || exit 0
+chmod 0600 "$TMP_FILE" || exit 0
+mv -f "$TMP_FILE" "$CONFIG_FILE" || exit 0
+
+trap - EXIT HUP INT TERM
 exit 0
