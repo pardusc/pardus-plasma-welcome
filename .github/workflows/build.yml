@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          apt update
+          apt install --yes devscripts equivs lintian
+
+      - name: Install build dependencies
+        run: |
+          mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --yes"
+
+      - name: Build packages
+        run: |
+          dpkg-buildpackage -us -uc -b
+
+      - name: Lint packages
+        run: |
+          lintian ../*.deb
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          cp ../*.deb dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pardus-plasma-welcome-debs
+          path: dist/*.deb
