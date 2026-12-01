@@ -11,8 +11,6 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.welcome
 
 GenericPage {
-    id: page
-
     heading: i18ndc("pardus-plasma-welcome", "@title", "Pardus KDE Community")
     description: i18ndc("pardus-plasma-welcome", "@info",
         "Pardus KDE is a community-maintained edition of Pardus, built by volunteers and supported by people like you.")
@@ -50,7 +48,7 @@ GenericPage {
 
         GridLayout {
             Layout.fillWidth: true
-            columns: page.width < Kirigami.Units.gridUnit * 30 ? 2 : 3
+            columns: 2
             columnSpacing: Kirigami.Units.smallSpacing
             rowSpacing: Kirigami.Units.smallSpacing
 
@@ -89,19 +87,24 @@ GenericPage {
                             Layout.fillWidth: true
                             text: model.name
                             font.bold: true
+                            wrapMode: Text.WordWrap
+                            maximumLineCount: 2
                             elide: Text.ElideRight
                         }
-
-                        QQC2.ToolButton {
-                            icon.name: "applications-internet"
-                            flat: true
-                            Accessible.name: i18ndc("pardus-plasma-welcome", "@info:tooltip", "Open GitHub profile")
-                            onClicked: Qt.openUrlExternally("https://github.com/" + model.handle)
-
-                            QQC2.ToolTip.visible: hovered || visualFocus
-                            QQC2.ToolTip.text: i18ndc("pardus-plasma-welcome", "@info:tooltip", "Open GitHub profile")
-                        }
                     }
+
+                    HoverHandler {
+                        id: hoverHandler
+                        cursorShape: Qt.PointingHandCursor
+                    }
+
+                    TapHandler {
+                        onTapped: Qt.openUrlExternally("https://github.com/" + model.handle)
+                    }
+
+                    QQC2.ToolTip.visible: hoverHandler.hovered
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    QQC2.ToolTip.text: i18ndc("pardus-plasma-welcome", "@info:tooltip", "Open GitHub profile")
                 }
             }
         }
