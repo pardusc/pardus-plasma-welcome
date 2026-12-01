@@ -59,3 +59,7 @@ msgstr "Hata bildir"
 msgctxt "@action:button"
 msgid "Contributing guide"
 msgstr "Katkı rehberi"
+
+msgctxt "@info:tooltip"
+msgid "Open GitHub profile"
+msgstr "GitHub profilini aç"
