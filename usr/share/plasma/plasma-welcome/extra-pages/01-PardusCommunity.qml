@@ -17,80 +17,144 @@ GenericPage {
     description: i18ndc("pardus-plasma-welcome", "@info",
         "Pardus KDE is a community-maintained edition of Pardus, built by volunteers and supported by people like you.")
 
+    Kirigami.Icon {
+        anchors.centerIn: parent
+        width: Kirigami.Units.gridUnit * 24
+        height: width
+        source: "emblem-pardus"
+        opacity: 0.05
+        z: -100
+    }
+
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: Kirigami.Units.smallSpacing
-        spacing: Kirigami.Units.smallSpacing
+        anchors.margins: Kirigami.Units.gridUnit
+        spacing: Kirigami.Units.largeSpacing
 
-        Kirigami.Heading {
+        RowLayout {
             Layout.fillWidth: true
-            level: 3
-            text: i18ndc("pardus-plasma-welcome", "@title", "Maintainers")
+            spacing: Kirigami.Units.smallSpacing
+
+            Kirigami.Icon {
+                implicitWidth: Kirigami.Units.iconSizes.medium
+                implicitHeight: implicitWidth
+                source: "system-users"
+            }
+
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                level: 2
+                text: i18ndc("pardus-plasma-welcome", "@title", "Maintainers")
+            }
         }
 
         GridLayout {
             Layout.fillWidth: true
-            columns: 3
+            columns: page.width < Kirigami.Units.gridUnit * 30 ? 2 : 3
             columnSpacing: Kirigami.Units.smallSpacing
             rowSpacing: Kirigami.Units.smallSpacing
 
             Repeater {
                 model: ListModel {
-                    ListElement { name: "Kerem Durgut"; handle: "KeremDurgut" }
-                    ListElement { name: "Aliberk Sandıkçı"; handle: "asandikci" }
-                    ListElement { name: "Edip Hazuri"; handle: "Vilez0" }
-                    ListElement { name: "Fatih Altun"; handle: "fthaltun" }
-                    ListElement { name: "Yunus Erdem Ergül"; handle: "qewer33" }
-                    ListElement { name: "Yusuf Düzgün"; handle: "ysfduzgun" }
+                    ListElement { name: "Kerem Durgut"; initials: "KD"; handle: "KeremDurgut" }
+                    ListElement { name: "Aliberk Sandıkçı"; initials: "AS"; handle: "asandikci" }
+                    ListElement { name: "Edip Hazuri"; initials: "EH"; handle: "Vilez0" }
+                    ListElement { name: "Fatih Altun"; initials: "FA"; handle: "fthaltun" }
+                    ListElement { name: "Yunus Erdem Ergül"; initials: "YE"; handle: "qewer33" }
+                    ListElement { name: "Yusuf Düzgün"; initials: "YD"; handle: "ysfduzgun" }
                 }
 
-                delegate: Kirigami.UrlButton {
+                delegate: Kirigami.AbstractCard {
                     Layout.fillWidth: true
-                    externalLink: false
-                    text: model.name
-                    url: "https://github.com/" + model.handle
+
+                    contentItem: RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+
+                        Rectangle {
+                            Layout.preferredWidth: Kirigami.Units.gridUnit * 2.2
+                            Layout.preferredHeight: width
+                            radius: width / 2
+                            color: Kirigami.Theme.highlightColor
+
+                            QQC2.Label {
+                                anchors.centerIn: parent
+                                text: model.initials
+                                color: Kirigami.Theme.highlightedTextColor
+                                font.bold: true
+                                font.pixelSize: Kirigami.Units.gridUnit * 0.8
+                            }
+                        }
+
+                        QQC2.Label {
+                            Layout.fillWidth: true
+                            text: model.name
+                            font.bold: true
+                            elide: Text.ElideRight
+                        }
+
+                        QQC2.ToolButton {
+                            icon.name: "applications-internet"
+                            flat: true
+                            Accessible.name: i18ndc("pardus-plasma-welcome", "@info:tooltip", "Open GitHub profile")
+                            onClicked: Qt.openUrlExternally("https://github.com/" + model.handle)
+
+                            QQC2.ToolTip.visible: hovered || visualFocus
+                            QQC2.ToolTip.text: i18ndc("pardus-plasma-welcome", "@info:tooltip", "Open GitHub profile")
+                        }
+                    }
                 }
             }
         }
 
-        Kirigami.Heading {
+        Kirigami.AbstractCard {
             Layout.fillWidth: true
-            Layout.topMargin: Kirigami.Units.smallSpacing
-            level: 3
-            text: i18ndc("pardus-plasma-welcome", "@title", "Support the project")
-        }
 
-        QQC2.Label {
-            Layout.fillWidth: true
-            wrapMode: Text.WordWrap
-            text: i18ndc("pardus-plasma-welcome", "@info",
-                "You can help by testing new builds, reporting bugs, improving translations, writing documentation, designing, and contributing code. If you would like to become a maintainer, open an issue or join the discussion on GitHub.")
-        }
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.smallSpacing
 
-        GridLayout {
-            Layout.fillWidth: true
-            columns: 3
-            columnSpacing: Kirigami.Units.smallSpacing
+                Kirigami.Icon {
+                    implicitWidth: Kirigami.Units.iconSizes.large
+                    implicitHeight: implicitWidth
+                    source: "get-hot-new-stuff"
+                }
 
-            Kirigami.UrlButton {
-                Layout.fillWidth: true
-                externalLink: false
-                text: i18ndc("pardus-plasma-welcome", "@action:button", "GitHub repository")
-                url: "https://github.com/pardusc/pardus-plasma-welcome"
-            }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.smallSpacing
 
-            Kirigami.UrlButton {
-                Layout.fillWidth: true
-                externalLink: false
-                text: i18ndc("pardus-plasma-welcome", "@action:button", "Report an issue")
-                url: "https://github.com/pardusc/pardus-plasma-welcome/issues"
-            }
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        text: i18ndc("pardus-plasma-welcome", "@title", "Support the project")
+                        font.bold: true
+                    }
 
-            Kirigami.UrlButton {
-                Layout.fillWidth: true
-                externalLink: false
-                text: i18ndc("pardus-plasma-welcome", "@action:button", "Contributing guide")
-                url: "https://github.com/pardusc/pardus-plasma-welcome/blob/master/CONTRIBUTING.md"
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        text: i18ndc("pardus-plasma-welcome", "@info",
+                            "You can help by testing new builds, reporting bugs, improving translations, writing documentation, designing, and contributing code. If you would like to become a maintainer, open an issue or join the discussion on GitHub.")
+                    }
+
+                    Flow {
+                        Layout.fillWidth: true
+                        spacing: Kirigami.Units.smallSpacing
+
+                        QQC2.Button {
+                            text: i18ndc("pardus-plasma-welcome", "@action:button", "GitHub repository")
+                            onClicked: Qt.openUrlExternally("https://github.com/pardusc/pardus-plasma-welcome")
+                        }
+
+                        QQC2.Button {
+                            text: i18ndc("pardus-plasma-welcome", "@action:button", "Report an issue")
+                            onClicked: Qt.openUrlExternally("https://github.com/pardusc/pardus-plasma-welcome/issues")
+                        }
+
+                        QQC2.Button {
+                            text: i18ndc("pardus-plasma-welcome", "@action:button", "Contributing guide")
+                            onClicked: Qt.openUrlExternally("https://github.com/pardusc/pardus-plasma-welcome/blob/master/CONTRIBUTING.md")
+                        }
+                    }
+                }
             }
         }
 
