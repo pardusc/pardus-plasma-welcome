@@ -44,6 +44,13 @@ sudo mk-build-deps --install
 dpkg-buildpackage -us -uc -b
 ```
 
+## Continuous integration
+
+`.github/workflows/build.yml` builds both packages on every push and pull
+request, runs `lintian`, and uploads the `.deb` files as workflow artifacts.
+Pushes to `master` also update the rolling `current` GitHub release
+("Latest release") with the built packages.
+
 ## Integration
 
 See [docs/INTEGRATION.md](docs/INTEGRATION.md) for live-image and Calamares integration notes.

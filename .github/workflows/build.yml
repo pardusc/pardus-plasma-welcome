@@ -6,19 +6,27 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
+    name: Create deb packages
     runs-on: ubuntu-latest
     container:
       image: debian:trixie
 
-    steps:
-      - uses: actions/checkout@v4
+    env:
+      DEBIAN_FRONTEND: noninteractive
 
+    steps:
       - name: Install build tools
         run: |
           apt update
-          apt install --yes devscripts equivs lintian
+          apt install --yes ca-certificates devscripts equivs git lintian make
+
+      - name: Check out the repo
+        uses: actions/checkout@v4
 
       - name: Install build dependencies
         run: |
@@ -41,3 +49,13 @@ jobs:
         with:
           name: pardus-plasma-welcome-debs
           path: dist/*.deb
+
+      - name: Publish latest release
+        if: github.ref == 'refs/heads/master'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: current
+          name: Latest release
+          prerelease: false
+          files: dist/*.deb
+          fail_on_unmatched_files: true
