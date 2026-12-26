@@ -30,10 +30,6 @@ msgstr ""
 "sürümüdür."
 
 msgctxt "@title"
-msgid "Maintainers"
-msgstr "Geliştiriciler"
-
-msgctxt "@title"
 msgid "Support the project"
 msgstr "Projeyi destekleyin"
 
@@ -60,6 +56,6 @@ msgctxt "@action:button"
 msgid "Contributing guide"
 msgstr "Katkı rehberi"
 
-msgctxt "@info:tooltip"
-msgid "Open GitHub profile"
-msgstr "GitHub profilini aç"
+msgctxt "@action:button"
+msgid "Maintainers"
+msgstr "Geliştiriciler"
