@@ -69,12 +69,12 @@ GenericPage {
 
                         QQC2.Button {
                             text: i18ndc("pardus-plasma-welcome", "@action:button", "Report an issue")
-                            onClicked: Qt.openUrlExternally("https://github.com/pardusc/pardus-plasma-welcome/issues")
+                            onClicked: Qt.openUrlExternally("https://pardusc.github.io/katkida-bulunma/#depolar")
                         }
 
                         QQC2.Button {
                             text: i18ndc("pardus-plasma-welcome", "@action:button", "Contributing guide")
-                            onClicked: Qt.openUrlExternally("https://github.com/pardusc/pardus-plasma-welcome/blob/master/CONTRIBUTING.md")
+                            onClicked: Qt.openUrlExternally("https://pardusc.github.io/katkida-bulunma/")
                         }
 
                         QQC2.Button {
