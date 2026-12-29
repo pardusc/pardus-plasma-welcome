@@ -15,6 +15,12 @@ The live image must include both packages:
 `/usr/lib/live/config/0045-pardus-plasma-welcome`. The hook runs after the live
 user is created and writes `~/.config/plasma-welcomerc` for that user.
 
+The hook resolves the live username before writing anything. Pardus passes
+`username=pardus` on the kernel command line while `live-config` exports
+`LIVE_USERNAME=user` by default, so the hook parses `username=` and
+`live-config.username=` from `LIVE_CONFIG_CMDLINE` (or `/proc/cmdline`) just
+like `0030-user-setup`, then falls back to the user with UID 1000.
+
 The live image must also contain:
 
 - `plasma-welcome`
@@ -67,6 +73,7 @@ On a live boot:
 
 ```sh
 cat /home/pardus/.config/plasma-welcomerc
+ls -l /home/pardus/.config/plasma-welcomerc
 ```
 
 Expected when the installer desktop file is present:
@@ -75,6 +82,16 @@ Expected when the installer desktop file is present:
 [General]
 LiveEnvironment=true
 LiveInstaller=install-pardus
+```
+
+The file must belong to the live user (for example `pardus`), not to the
+`live-config` default `user`, and its mode must be `0600`. If it is missing,
+check that the hook is installed as executable and inspect the username passed
+on the kernel command line:
+
+```sh
+ls -l /usr/lib/live/config/0045-pardus-plasma-welcome
+grep -o 'username=[^ ]*' /proc/cmdline
 ```
 
 On the installed system, the new user must not have `LiveEnvironment=true`.
