@@ -5,7 +5,20 @@
 set -u
 
 LIVE_USER="${LIVE_USERNAME:-}"
-if [ -z "$LIVE_USER" ]; then
+
+# live-config exports LIVE_USERNAME=user by default and passes the configured
+# username on the kernel command line (username=... or live-config.username=...).
+# Resolve it the same way 0030-user-setup does before falling back to UID 1000.
+LIVE_CMDLINE="${LIVE_CONFIG_CMDLINE:-$(cat /proc/cmdline 2>/dev/null || true)}"
+for _param in $LIVE_CMDLINE; do
+    case "$_param" in
+        username=*|live-config.username=*)
+            LIVE_USER="${_param#*=}"
+            ;;
+    esac
+done
+
+if [ -z "$LIVE_USER" ] || ! getent passwd "$LIVE_USER" >/dev/null 2>&1; then
     LIVE_USER="$(getent passwd 1000 | cut -d: -f1 || true)"
 fi
 if [ -z "$LIVE_USER" ]; then
